@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melissa'nın 1 yaşı 🎀</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff8fa;color:#805568;font-family:Montserrat,sans-serif;text-align:center}
+:root{--pink:#e7a9bd;--dark:#a95176;--gold:#c6a16b}
+button,a{ -webkit-tap-highlight-color:transparent}
+.cover{min-height:100vh;background:linear-gradient(145deg,#fff9fb,#f7dce7,#fff5f4);display:flex;align-items:center;justify-content:center;padding:25px;position:relative;overflow:hidden}
+.cover:before,.cover:after{content:"✧";position:absolute;font-size:65px;color:#d5b27d;opacity:.6}
+.cover:before{top:8%;left:9%}.cover:after{bottom:8%;right:9%}
+.envelope-wrap{width:min(100%,440px)}
+.envelope{background:#fff;border:1px solid #e9c4d2;border-radius:20px;padding:40px 22px;box-shadow:0 18px 55px #a85d7b25;cursor:pointer;transition:.5s}
+.envelope:hover{transform:translateY(-5px)}
+.envelope .bow{font-size:65px}
+.envelope h1{font:52px 'Great Vibes';color:var(--dark);margin:12px 0}
+.envelope p{font-size:12px;letter-spacing:3px;color:#b68c70}
+.open-btn,.btn{border:0;border-radius:30px;background:linear-gradient(135deg,#df9bb3,#b75e80);color:white;padding:14px 25px;font-size:13px;letter-spacing:1px;cursor:pointer;text-decoration:none;display:inline-block}
+.invitation{display:none;animation:appear .9s ease}
+.invitation.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero{min-height:100vh;background:linear-gradient(145deg,#fff9fb,#f7dce7,#fff8f5);display:flex;align-items:center;justify-content:center;padding:30px 16px}
+.card{width:min(100%,590px);background:#ffffffdf;border:1px solid #e8c9d4;border-radius:230px 230px 25px 25px;padding:50px 24px 38px;box-shadow:0 15px 55px #a85d7b20}
+.crown{font-size:43px}
+.script{font:clamp(55px,12vw,82px) 'Great Vibes';color:#b65d7e;margin:10px}
+.one{font:75px 'Playfair Display';color:#c17b96;margin:0}
+.kicker{font-size:10px;letter-spacing:4px;color:#b58b68;text-transform:uppercase}
+.intro{font:18px/1.8 'Playfair Display';margin:18px 0}
+.details{border-top:1px solid #ead2d9;border-bottom:1px solid #ead2d9;padding:20px 8px;margin:25px auto;line-height:2.5;font-size:14px}
+.details strong{color:#a95176}
+.maplink{color:#a95176;text-decoration:underline;font-weight:600}
+section{padding:65px 17px}
+.pink-section{background:#fff0f5}
+h2{font:48px 'Great Vibes';color:#b65d7e;margin:0 0 14px}
+.sub{font-size:12px;line-height:1.8;color:#987080}
+.countdown{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:25px auto}
+.time{background:white;border:1px solid #efd7df;border-radius:14px;padding:14px;min-width:72px}
+.time strong{display:block;font-size:25px;color:#b65d7e}
+.time span{font-size:9px;letter-spacing:1px}
+.panel{max-width:520px;margin:24px auto;background:white;border:1px solid #efd7df;border-radius:22px;padding:25px 20px;box-shadow:0 10px 30px #b9798c12}
+label{display:block;text-align:left;font-size:11px;margin:12px 0 5px;color:#98677a}
+input,select,textarea{width:100%;padding:14px;margin:5px 0 10px;border:1px solid #ead0d9;border-radius:12px;background:#fffafb;font:13px Montserrat;color:#75485a}
+textarea{min-height:100px;resize:vertical}
+.btn{font-family:Montserrat}
+.wish{background:#fff8fa;border:1px solid #f1dce3;border-radius:14px;padding:15px;text-align:left;margin:12px 0}
+.wish strong{color:#b65d7e;font-size:13px}
+.wish p{font:15px/1.7 'Playfair Display';margin-bottom:0;overflow-wrap:anywhere}
+footer{background:#f7e5eb;padding:30px 15px;color:#a46c80;font-size:12px}
+#status,#wishStatus{font-size:12px;line-height:1.6}
+.hidden{display:none}
+@media(max-width:420px){.card{padding:42px 18px 30px}.details{font-size:13px}}
+</style>
+</head>
+<body>
+
+<div class="cover" id="cover">
+ <div class="envelope-wrap">
+  <div class="envelope" onclick="openInvitation()">
+   <div class="bow">🎀</div>
+   <p>SİZƏ ÖZƏL DƏVƏTİMİZ VAR</p>
+   <h1>Melissa</h1>
+   <p>SEVGİ İLƏ AÇIN</p>
+   <div style="font-size:35px">💌</div>
+   <button class="open-btn" type="button">DƏVƏTNAMƏNİ AÇ</button>
+  </div>
+  <p class="sub">Dəvətnaməni açmaq üçün zərfə toxunun ♡</p>
+ </div>
+</div>
+
+<div class="invitation" id="invitation">
+<header class="hero">
+ <div class="card">
+  <div class="crown">👑</div>
+  <div class="kicker">Sizi özəl günümüzə dəvət edirik</div>
+  <div class="script">Melissa</div>
+  <div class="one">1</div>
+  <div class="intro">Balaca şahzadəmizin<br>ilk ad günü sevincini<br>bizimlə bölüşməyinizi istəyirik.</div>
+  <div class="details">
+   🎀 <strong>21 Dekabr 2026</strong><br>
+   🕕 <strong>Saat 18:00</strong><br>
+   📍 <a class="maplink" href="https://maps.app.goo.gl/BtjndntzhMNgXQFN9?g_st=ic" target="_blank" rel="noopener">Mələk Place — Xəritədə aç</a>
+  </div>
+  <div style="font-size:28px">🧸 ♡ 🎀</div>
+  <p class="sub">Sizin varlığınız bu günü daha da gözəlləşdirəcək.</p>
+  <a href="#rsvp" class="btn">DƏVƏTƏ CAVAB VER</a>
+ </div>
+</header>
+
+<section>
+ <h2>Görüşümüzə qalan vaxt</h2>
+ <p class="sub">Bu gözəl günü birlikdə gözləyirik!</p>
+ <div class="countdown">
+  <div class="time"><strong id="days">00</strong><span>GÜN</span></div>
+  <div class="time"><strong id="hours">00</strong><span>SAAT</span></div>
+  <div class="time"><strong id="minutes">00</strong><span>DƏQİQƏ</span></div>
+  <div class="time"><strong id="seconds">00</strong><span>SANİYƏ</span></div>
+ </div>
+</section>
+
+<section class="pink-section" id="rsvp">
+ <h2>Sizi gözləyirik</h2>
+ <p class="sub">İştirakınızı bizə bildirməyinizi xahiş edirik 💗</p>
+ <div class="panel">
+  <form id="rsvpForm">
+   <label>Adınız və soyadınız</label>
+   <input id="guestName" maxlength="80" required placeholder="Adınızı yazın">
+   <label>İştirakınız</label>
+   <select id="attendance" required>
+    <option value="">Seçim edin</option>
+    <option value="Gələcəyəm">Sevinclə gələcəyəm 💗</option>
+    <option value="Gələ bilməyəcəyəm">Təəssüf ki, gələ bilməyəcəyəm</option>
+   </select>
+   <div id="guestCountWrap">
+    <label>Neçə nəfər gələcəksiniz?</label>
+    <select id="guests">
+     <option value="1">1 nəfər</option>
+     <option value="2">2 nəfər</option>
+     <option value="3">3 nəfər</option>
+     <option value="4">4 nəfər</option>
+     <option value="5">5 nəfər</option>
+    </select>
+   </div>
+   <button class="btn" id="rsvpButton" type="submit">CAVABIMI GÖNDƏR</button>
+   <p id="status" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+
+<section>
+ <h2>Melissa'ya ürək sözləri</h2>
+ <p class="sub">Balaca şahzadəmizə gözəl arzularınızı yazın 💌</p>
+ <div class="panel">
+  <form id="wishForm">
+   <label>Adınız</label>
+   <input id="wishName" maxlength="80" required placeholder="Adınız">
+   <label>Arzunuz və təbrikiniz</label>
+   <textarea id="wishMessage" maxlength="500" required placeholder="Melissa üçün ürək sözlərinizi yazın..."></textarea>
+   <button class="btn" id="wishButton" type="submit">ARZUMU GÖNDƏR 💗</button>
+   <p id="wishStatus" aria-live="polite"></p>
+  </form>
+ </div>
+ <div class="panel">
+  <h2 style="font-size:40px">Sevgi dolu arzular</h2>
+  <div id="wishesList" class="sub">Arzular yüklənir...</div>
+ </div>
+</section>
+
+<footer>
+ <div style="font:35px 'Great Vibes'">Melissa'nın ilk yaşı</div>
+ <p>Sevgi ilə hazırlanmışdır <span style="color:#cf7796">♥</span></p>
+</footer>
+</div>
+
+<script>
+function openInvitation(){
+ document.getElementById("cover").style.display="none";
+ document.getElementById("invitation").classList.add("show");
+ window.scrollTo(0,0);
+}
+
+const eventDate=new Date("2026-12-21T18:00:00+04:00").getTime();
+function updateCountdown(){
+ let d=eventDate-Date.now();
+ if(d<=0)d=0;
+ document.getElementById("days").textContent=Math.floor(d/86400000);
+ document.getElementById("hours").textContent=Math.floor(d%86400000/3600000);
+ document.getElementById("minutes").textContent=Math.floor(d%3600000/60000);
+ document.getElementById("seconds").textContent=Math.floor(d%60000/1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+const attendance=document.getElementById("attendance");
+attendance.addEventListener("change",()=>{
+ document.getElementById("guestCountWrap").style.display=
+ attendance.value==="Gələ bilməyəcəyəm"?"none":"block";
+});
+
+/* Supabase bağlantısı növbəti addımda əlavə ediləcək */
+const SUPABASE_URL="SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY="SUPABASE_ANON_KEY";
+let db=null;
+
+if(window.supabase &&
+ SUPABASE_URL.startsWith("https://") &&
+ !SUPABASE_URL.includes("SUPABASE_PROJECT_URL") &&
+ SUPABASE_ANON_KEY &&
+ !SUPABASE_ANON_KEY.includes("SUPABASE_ANON_KEY")){
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+}
+
+document.getElementById("rsvpForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const status=document.getElementById("status");
+ if(!db){status.textContent="Məlumat bazası bağlantısı hələ tamamlanmayıb.";return;}
+ const name=document.getElementById("guestName").value.trim();
+ const choice=attendance.value;
+ const guests=choice==="Gələcəyəm"?Number(document.getElementById("guests").value):0;
+ const button=document.getElementById("rsvpButton");
+ button.disabled=true;
+ status.textContent="Göndərilir...";
+ try{
+  const {error}=await db.from("rsvps").insert([{name,attendance:choice,guests}]);
+  if(error)throw error;
+  status.textContent="Cavabınız qəbul edildi. Təşəkkür edirik! 💗";
+  e.target.reset();
+  document.getElementById("guestCountWrap").style.display="block";
+ }catch(err){
+  status.textContent="Göndərmək mümkün olmadı. Yenidən cəhd edin.";
+  console.error(err);
+ }finally{button.disabled=false;}
+});
+
+async function loadWishes(){
+ const list=document.getElementById("wishesList");
+ if(!db){list.textContent="Arzuların görünməsi üçün bağlantı tamamlanmalıdır.";return;}
+ try{
+  const {data,error}=await db.from("wishes").select("name,message,created_at").order("created_at",{ascending:false}).limit(30);
+  if(error)throw error;
+  list.replaceChildren();
+  if(!data.length){list.textContent="İlk arzunu sən yaz! 💗";return;}
+  data.forEach(item=>{
+   const box=document.createElement("div");box.className="wish";
+   const name=document.createElement("strong");name.textContent="♡ "+item.name;
+   const message=document.createElement("p");message.textContent=item.message;
+   box.append(name,message);list.append(box);
+  });
+ }catch(err){list.textContent="Arzuları yükləmək mümkün olmadı.";console.error(err);}
+}
+
+document.getElementById("wishForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const status=document.getElementById("wishStatus");
+ if(!db){status.textContent="Məlumat bazası bağlantısı hələ tamamlanmayıb.";return;}
+ const name=document.getElementById("wishName").value.trim();
+ const message=document.getElementById("wishMessage").value.trim();
+ const button=document.getElementById("wishButton");
+ button.disabled=true;status.textContent="Göndərilir...";
+ try{
+  const {error}=await db.from("wishes").insert([{name,message}]);
+  if(error)throw error;
+  status.textContent="Arzunuz Melissa üçün saxlanıldı! 💗";
+  e.target.reset();await loadWishes();
+ }catch(err){
+  status.textContent="Göndərmək mümkün olmadı. Yenidən cəhd edin.";
+  console.error(err);
+ }finally{button.disabled=false;}
+});
+loadWishes();
+</script>
+</body>
+</html>
